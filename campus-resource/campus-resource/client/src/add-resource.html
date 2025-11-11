@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Add Resource</h2>
+<input id="title" placeholder="Title">
+<input id="desc" placeholder="Description">
+<button onclick="addResource()">Add</button>
+
+<script>
+async function addResource(){
+  const owner = localStorage.getItem('username');
+  const data = { title: title.value, description: desc.value, owner };
+  await fetch('/api/resources/add', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+  });
+  alert('Resource Added');
+  window.location.href='index.html';
+}
+</script>
+
+</body>
+</html>

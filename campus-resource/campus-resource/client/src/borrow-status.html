@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Borrow Requests</h2>
+<div id="reqList"></div>
+
+<script>
+async function loadRequests(){
+  const res = await fetch('/api/borrow/all');
+  const data = await res.json();
+  document.getElementById('reqList').innerHTML = data.map(r =>
+    <p>${r.borrower} requested ${r.resourceId} → Status: ${r.status}</p>
+  ).join('');
+}
+loadRequests();
+</script>
+
+</body>
+</html>

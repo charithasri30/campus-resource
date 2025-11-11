@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Campus Resource App</title>
+</head>
+<body>
+  <h2>Welcome to Campus Resource Sharing App</h2>
+
+  <p>Hello, <span id="userDisplay"></span>!</p>
+
+  <p><a href="addResource.html">Add Resource</a></p>
+  <p><a href="borrowResource.html">Borrow Resource</a></p>
+  <p><a href="status.html">View Status</a></p>
+
+  <script>
+    // Check if user is logged in
+    const username = localStorage.getItem('loggedInUser');
+    if(!username) {
+      alert('Please login first');
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('userDisplay').innerText = username;
+    }
+  </script>
+</body>
+</html>
